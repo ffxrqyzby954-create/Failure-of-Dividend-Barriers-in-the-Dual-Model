@@ -1,0 +1,127 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title{Failure of all constant dividend barriers in a dual risk model}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Dual risk model, dividend barrier, surplus-dependent premiums, optimal dividends, smooth fit}
+\begin{document}
+\begin{abstract}
+We construct a dual risk model with a bounded positive continuously differentiable cost and uniform gains. The uncontrolled surplus tends to infinity almost surely and a positive finite smooth-fit candidate exists. Nevertheless every constant dividend barrier is suboptimal at the same initial reserve. The construction separates the marginal value of reserves in a short region of high costs from the value of retaining capital above it.
+\end{abstract}
+\maketitle
+
+\section{The model}
+Let $J$ be compound Poisson of rate one with independent uniform gains $C$ on $[10,11]$, of mean $m=21/2$. The reserve is
+\[
+ X_t=x-\int_0^t p(X_u)\,\dd u+J_t-L_t.
+\]
+Dividends $L$ are adapted, nondecreasing and c\`adl\`ag with $L_{0-}=0$. They cannot overdraw the reserve. The reward is $\E\int_{[0,\sigma]} e^{-qt}\,\dd L_t$, with $q=1/10$ and $\sigma=\inf\{t\ge0:X_t\le0\}$. As in the barrier formula of \cite[Theorem 5]{MP}, a barrier $B$ pays the initial excess and each subsequent overshoot above $B$, using the arriving gain. Denote its value by $v_B$. We discuss the stricter pre-jump bound separately below.
+
+Set $\delta=10^{-5}$, $a=1/100$, $b=1000$, $h=11/10$. For $s(u)=3u^2-2u^3$ on $[0,1]$ take
+\[
+ p(x)=a+(b-a)
+ \begin{cases}
+ 0 & x\le\delta/2\ \text{or}\ x\ge h,\\
+ s(2x/\delta-1)& \delta/2<x<\delta,\\
+ 1 & \delta\le x\le1,\\
+ s(10(h-x)) & 1<x<h .
+ \end{cases}
+\]
+This positive $C^1$ function is bounded and Lipschitz on the real line.
+
+\begin{theorem}
+For the above cost, the unrestricted process with $L=0$ tends to infinity almost surely. The candidate $B_*=\inf\{B>0:v_B'(B-)=1\}$ belongs to $(0,1)$. No constant barrier is optimal at $x=20$.
+\end{theorem}
+This gives an example for the question in \cite[Remark 10]{MP}. The claims concerning the wording of \cite{MP} refer to the indicated preprint.
+
+\section{Growth and first jumps}
+Start a trial whenever the unrestricted reserve is nonnegative. A gain within $1/1000$ time units puts it at $r\ge9$, since costs up to then are at most one. Until returning to $h$ it evolves as $r+J_t-at$ with fresh increments. As $a+\E e^{-C}-1<0$, the process $e^{at-J_t}$ is a nonnegative supermartingale, so the return probability is at most $e^{-(r-h)}\le e^{-79/10}$. On no return the strong law gives divergence to infinity.
+
+After a return start another trial. If a trial sees no early gain, wait until the end of its $1/1000$ time interval and restart as soon as the reserve is nonnegative. From below zero the waiting time is almost surely finite by the strong law for $J_t-at$. At each restart the conditional chance of success is at least $(1-e^{-1/1000})(1-e^{-79/10})$ by the strong Markov property. Failed trials cannot accumulate in finite time, since each uses a jump or a full waiting interval. This proves almost sure divergence.
+
+Discounting the reserve and stopping at ruin bounds any dividend value from $x\ge0$ by
+\begin{equation}\label{eq:bound}
+ x+\E\int_0^\infty e^{-qt}\,\dd J_t=x+105.
+\end{equation}
+Indeed, before ruin the costs and the discount term $qX_t$ are nonnegative deductions, and the terminal reserve is nonnegative. Apply the bound first at a finite horizon and use monotone convergence.
+
+Write $\tau(x)=\int_0^x \dd u/p(u)$, and $\phi_t(x)=\tau^{-1}(\tau(x)-t)$ for the flow before ruin. Conditioning on the first gain gives for $0\le x\le B$
+\begin{equation}\label{eq:renewal}
+ v_B(x)=\int_0^x e^{-(1+q)(\tau(x)-\tau(y))}
+             \E[v_B(y+C)]\,\frac{\dd y}{p(y)}.
+\end{equation}
+Here $v_B(z)=z-B+v_B(B)$ for $z>B$. The uniform gain density and \eqref{eq:bound} give continuity of the moving average in the integrand, so
+\begin{equation}\label{eq:slope}
+ p(x)v_B'(x)=\E v_B(x+C)-(1+q)v_B(x)
+\end{equation}
+up to the left derivative at $B$. For $0<B\le1$, every gain crosses the barrier. Consequently
+\[
+ v_B(B)=\frac{\int_0^{\tau(B)} e^{-(1+q)t}(\phi_t(B)+m-B)\,\dd t}
+                   {1-\int_0^{\tau(B)} e^{-(1+q)t}\,\dd t}.
+\]
+This is continuous down to zero, with limit zero. By \eqref{eq:slope}, $v_B'(B-)=(m-qv_B(B))/p(B)$ thus extends continuously with value $1050$ at zero and is at most $21/2000$ at one. The first root of the smooth-fit equation lies in $(0,1)$.
+
+\section{Two improvements at the same reserve}
+For $B>1$, \eqref{eq:slope} and \eqref{eq:bound} give $v_B'(1)\le(1+m+105)/1000<1$. Hence $\eps+v_B(1-\eps)>v_B(1)$ for small $\eps>0$. Starting at 20, follow the barrier until the first visit to one. On that visit pay $\eps$ and resume the barrier from $1-\eps$. The visit has positive probability, since the no-gain path from $\min\{20,B\}$ reaches one in finite time. By the strong Markov property the expected discounted improvement is strictly positive.
+
+For $0<B\le1$, $\tau(B)\le\delta/a+1/b=1/500$. A first gain must occur before this time for a dividend from $B$ to be possible. The gain and all subsequent payments have conditional discounted value at most $B+11+105$ by \eqref{eq:bound}. Thus
+\[
+ v_B(B)\le117/500,\qquad v_B(20)\le20+117/500.
+\]
+The latter bound also covers liquidation at zero. Instead pay every gain in full through time $800$ and then pay nothing. The reserve up to $800$ is $20-at\in[12,20]$, so the policy is feasible even under the pre-jump dividend bound. Its value is $105(1-e^{-80})>100$. This proves the theorem.
+
+\begin{remark}
+Under the bound $\Delta L_t\le X_{t-}$ printed in \cite[Section 2]{MP}, a barrier with $B<11$ can be inadmissible, since a gain above $B$ requires a payment exceeding the pre-jump reserve. For $B\ge11$ the improvement at one respects that bound as well. If $L_0=0$ is required, only barriers starting at or above 20 can reflect immediately without an initial payout, and their improvements occur strictly later.
+\end{remark}
+\begin{remark}
+The inequality $-p'(x)-q<0$ for $x\le B_*$ in \cite[Theorem 9]{MP} holds here. For $x>B_*$, linearity and smooth fit give $(\mathcal A-q)v_{B_*}(x)=p(B_*)-p(x)-q(x-B_*)$, where $\mathcal A$ is the uncontrolled generator. This expression is positive at 20 by $p(B_*)=m-qv_{B_*}(B_*)$. The generator inequality in the payout region requires $p(x)+qx\ge p(B_*)+qB_*$ there, which does not follow from the stated condition below the barrier.
+\end{remark}
+\begin{thebibliography}{1}
+\bibitem{MP} E. Marciniak and Z. Palmowski, \emph{On the optimal dividend problem in the dual model with surplus-dependent premiums}, \href{https://arxiv.org/abs/1605.04584v1}{arXiv:1605.04584v1}.
+\end{thebibliography}
+\end{document}
